@@ -1,0 +1,44 @@
+/*
+Dawid Szymczyk
+Palindrome Assignment
+Palindrome - words that are spelled the same forwards and backwards
+Topics learned: recursion, recursion, recursion...
+
+*/
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+bool isPalindrome(string word) {    
+    if (word.length() <=1) {
+        return true;              //says that 1 letter cases are palindromes 
+    }
+
+
+if (word[0] != word[word.length() - 1]) { //checks to see if first and last letter of word is the same
+    return false;
+}
+
+return isPalindrome(word.substr(1, word.length() - 2)); //removes letters, then recursive function begins
+}
+
+
+int main()
+{
+string word;
+cin >> word;
+
+if (isPalindrome (word)) {
+    cout << "This is a palindrome" << endl;
+}
+else {
+    cout << "Not a palindrome" << endl;
+}
+    
+    
+    
+    return 0;
+}
